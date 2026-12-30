@@ -1,0 +1,135 @@
+/* =============================================================================
+   dark.css — "Winter Night" theme. Loaded last; every rule is scoped to
+   html[data-theme='dark'], so the light theme is untouched.
+   Palette: Midnight Navy #101D33 · Deep Winter Blue #172B49 · Frosted Blue #294B70
+            Ice Blue #A9DDF5 · Snow White #F5FBFF · Silver Ice #BFCFDF · Icy Lavender #AAA5E8
+   Strategy: re-point the text/border tokens, then recolour each section so it keeps
+   its own identity (moonlit snow, glowing flakes, frosted-glass cards).
+   ========================================================================== */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --deep: #F5FBFF;                       /* main text (was Deep Frost Navy on light surfaces) */
+  --muted: rgba(191, 207, 223, .92);
+  --glacier-ink: #A9DDF5;                /* accent text */
+  --silver: rgba(169, 221, 245, .24);
+  --shadow-soft: 0 18px 44px rgba(0, 0, 0, .38);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, .36);
+  --d-card: rgba(23, 43, 73, .78); --d-line: rgba(169, 221, 245, .3);
+}
+html[data-theme='dark'], html[data-theme='dark'] body { background: #101D33; }
+html[data-theme='dark'] ::selection { background: #AAA5E8; color: #101D33; }
+html[data-theme='dark'] .btn--ghost { color: #F5FBFF; border-color: rgba(245, 251, 255, .85); }
+html[data-theme='dark'] .btn--ghost:hover { background: rgba(245, 251, 255, .12); }
+html[data-theme='dark'] .label--deep { color: #A9DDF5; }
+html[data-theme='dark'] .d-star { color: #A9DDF5; }
+html[data-theme='dark'] .ph { color: #101D33; }
+
+/* ---- navigation, language menu, theme + music buttons ---- */
+html[data-theme='dark'] .nav__bar { box-shadow: 0 10px 30px rgba(0, 0, 0, .45), 0 0 0 1px rgba(169, 221, 245, .22); }
+html[data-theme='dark'] .nav__bar::before { background: rgba(16, 29, 51, .82); }
+html[data-theme='dark'] .nav.is-scrolled .nav__bar::before { background: rgba(16, 29, 51, .95); }
+html[data-theme='dark'] .nav__links a:hover { background: rgba(169, 221, 245, .14); }
+html[data-theme='dark'] .nav__links a.is-active::after { background: #AAA5E8; }
+html[data-theme='dark'] .icon-btn { background: rgba(169, 221, 245, .14); color: #F5FBFF; }
+html[data-theme='dark'] .icon-btn:hover { background: rgba(169, 221, 245, .28); }
+html[data-theme='dark'] #music-toggle.is-playing { background: #A9DDF5; color: #101D33; }
+html[data-theme='dark'] #music-toggle .music-bars i, html[data-theme='dark'] #music-toggle.is-playing .music-bars i { background: #101D33; }
+html[data-theme='dark'] .lang__btn { background: rgba(23, 43, 73, .75); border-color: rgba(169, 221, 245, .45); color: #F5FBFF; }
+html[data-theme='dark'] .lang__btn:hover { border-color: #A9DDF5; box-shadow: 0 0 0 3px rgba(169, 221, 245, .18), 0 6px 18px rgba(0, 0, 0, .4); }
+html[data-theme='dark'] .lang__menu { background: rgba(16, 29, 51, .94); border-color: rgba(169, 221, 245, .35); box-shadow: 0 18px 44px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(169, 221, 245, .1); }
+html[data-theme='dark'] .lang__menu button:hover, html[data-theme='dark'] .lang__menu button:focus-visible { background: rgba(169, 221, 245, .16); }
+html[data-theme='dark'] .lang__menu button[aria-checked='true'] { background: rgba(169, 221, 245, .22); color: #A9DDF5; }
+html[data-theme='dark'] .to-top { background: #294B70; color: #F5FBFF; box-shadow: 0 10px 26px rgba(0, 0, 0, .5), 0 0 0 1px rgba(169, 221, 245, .3); }
+html[data-theme='dark'] .nav__scrim { background: rgba(5, 12, 24, .6); }
+
+/* ---- music panel ---- */
+html[data-theme='dark'] .mplayer { background: rgba(16, 29, 51, .93); border-color: rgba(169, 221, 245, .38); box-shadow: 0 26px 64px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(169, 221, 245, .08); color: #F5FBFF; }
+html[data-theme='dark'] .mplayer__now { background: linear-gradient(135deg, rgba(169, 221, 245, .16), rgba(170, 165, 232, .2)); }
+html[data-theme='dark'] .mplayer__cover, html[data-theme='dark'] .mplayer__thumb { background: linear-gradient(135deg, #294B70, #AAA5E8); }
+html[data-theme='dark'] .mplayer__row:hover { background: rgba(169, 221, 245, .12); }
+html[data-theme='dark'] .mplayer__item.is-current .mplayer__row { background: rgba(169, 221, 245, .18); border-color: rgba(169, 221, 245, .55); }
+html[data-theme='dark'] .mplayer input[type='range']::-webkit-slider-runnable-track { background: linear-gradient(90deg, #A9DDF5 var(--p), rgba(169, 221, 245, .2) var(--p)); }
+html[data-theme='dark'] .mplayer input[type='range']::-moz-range-track { background: linear-gradient(90deg, #A9DDF5 var(--p), rgba(169, 221, 245, .2) var(--p)); }
+html[data-theme='dark'] .mplayer__play { background: #A9DDF5; color: #101D33; }
+
+/* ---- hero: a moonlit mountain night ---- */
+html[data-theme='dark'] .hero { background: linear-gradient(180deg, #101D33 0%, #172B49 52%, #294B70 100%); }
+html[data-theme='dark'] .hero::before { background: radial-gradient(46% 42% at 82% 24%, rgba(169, 221, 245, .25), transparent 70%), radial-gradient(40% 40% at 10% 40%, rgba(170, 165, 232, .3), transparent 70%); }
+html[data-theme='dark'] .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(2px 2px at 40px 60px, #fff, transparent), radial-gradient(2px 2px at 160px 120px, #A9DDF5, transparent), radial-gradient(1.5px 1.5px at 260px 40px, #fff, transparent), radial-gradient(2.4px 2.4px at 90px 200px, #AAA5E8, transparent), radial-gradient(1.5px 1.5px at 220px 230px, #fff, transparent);
+  background-size: 300px 280px; animation: stars-twinkle 5s ease-in-out infinite alternate; }
+html[data-theme='dark'] .moon--hero { filter: drop-shadow(0 0 28px rgba(245, 251, 255, .85)) drop-shadow(0 0 80px rgba(169, 221, 245, .7)); }
+html[data-theme='dark'] .hero__mtn--back { --mtn: #294B70; --snow-cap: #A9DDF5; }
+html[data-theme='dark'] .hero__mtn--front { --mtn: #1B3254; --snow-cap: #DCE7F0; }
+html[data-theme='dark'] .hero__forest { --pine: #0E1A2E; --trunk: #0A1423; --snow-cap: #BFCFDF; }
+html[data-theme='dark'] .hero__snowfield .hills { --hill-back: #3A5F86; --hill-front: #BFCFDF; }
+html[data-theme='dark'] .hero__title { text-shadow: 0 0 30px rgba(16, 29, 51, .7); }
+html[data-theme='dark'] .hero__name { color: #F5FBFF; text-shadow: 0 4px 0 #0E1A2E, 0 10px 24px rgba(0, 0, 0, .45), 0 0 40px rgba(169, 221, 245, .6); }
+
+/* ---- letter ---- */
+html[data-theme='dark'] .section--letter { background: linear-gradient(180deg, #101D33, #172B49); }
+html[data-theme='dark'] .letter__cloud { color: #294B70; opacity: .6; }
+html[data-theme='dark'] .envelope { filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .5)); }
+html[data-theme='dark'] .envelope__back { background: #294B70; }
+html[data-theme='dark'] .envelope__front { background: linear-gradient(160deg, #3A6188, #294B70); }
+html[data-theme='dark'] .envelope__flap { background: linear-gradient(180deg, #4A7399, #3A6188); }
+html[data-theme='dark'] .envelope__paper { background: #DCE7F0; border-color: #BFCFDF; }
+html[data-theme='dark'] .letter__card { background: rgba(23, 43, 73, .74); border-color: rgba(169, 221, 245, .3); box-shadow: 0 22px 54px rgba(0, 0, 0, .45), 0 0 44px rgba(169, 221, 245, .12); }
+
+/* ---- gallery ---- */
+html[data-theme='dark'] .section--gallery { background: linear-gradient(180deg, #172B49 0, #101D33 50%, #172B49 100%); }
+html[data-theme='dark'] .gal__cloud { color: #294B70; opacity: .5; }
+html[data-theme='dark'] .gcard { background: var(--d-card); border-color: var(--d-line); }
+html[data-theme='dark'] .gcard:hover { border-color: #A9DDF5; box-shadow: 0 22px 48px rgba(0, 0, 0, .5), 0 0 34px rgba(169, 221, 245, .3); }
+html[data-theme='dark'] .gcard__img { background: #172B49; }
+html[data-theme='dark'] .gcard::before, html[data-theme='dark'] .gcard::after { filter: drop-shadow(0 0 6px #A9DDF5); }
+
+/* ---- timeline ---- */
+html[data-theme='dark'] .section--timeline { background: linear-gradient(180deg, #101D33, #172B49); }
+html[data-theme='dark'] #tl-edge { stroke: #294B70; stroke-opacity: .8; }
+html[data-theme='dark'] #tl-base { stroke: #BFCFDF; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .5)); }
+html[data-theme='dark'] .tl-card { background: rgba(23, 43, 73, .9); border-color: var(--d-line); box-shadow: 0 18px 44px rgba(0, 0, 0, .45), 0 0 0 1px rgba(169, 221, 245, .08); }
+html[data-theme='dark'] .tl-card__img { background: #172B49; }
+html[data-theme='dark'] .tl-card__img::after { background: radial-gradient(circle at 18px -4px, #DCE7F0 19px, transparent 20px) 0 0 / 36px 28px repeat-x, linear-gradient(#DCE7F0, #DCE7F0) 0 0 / 100% 10px no-repeat; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .3)); }
+html[data-theme='dark'] .tl-dot { background: #172B49; border-color: #5C84AA; box-shadow: 0 0 0 6px rgba(16, 29, 51, .95), 0 6px 16px rgba(0, 0, 0, .5); }
+html[data-theme='dark'] .tl-dot.is-on { background: #69BFE8; border-color: #F5FBFF; box-shadow: 0 0 0 6px rgba(16, 29, 51, .95), 0 0 22px rgba(105, 191, 232, .8); }
+html[data-theme='dark'] .tl__pine, html[data-theme='dark'] .vid__pine { --pine: #0E1A2E; --trunk: #0A1423; --snow-cap: #BFCFDF; }
+
+/* ---- videos ---- */
+html[data-theme='dark'] .section--videos { background: radial-gradient(70% 40% at 50% 0%, rgba(170, 165, 232, .32), transparent 70%), linear-gradient(180deg, #172B49, #294B70); }
+html[data-theme='dark'] .vcard { background: rgba(23, 43, 73, .72); border-color: var(--d-line); box-shadow: 0 12px 34px rgba(0, 0, 0, .4); }
+html[data-theme='dark'] .vcard__thumb { border-color: rgba(223, 244, 255, .85); background: #172B49; }
+html[data-theme='dark'] .vph { background: linear-gradient(135deg, #172B49, #294B70); color: #F5FBFF; }
+html[data-theme='dark'] .vcard__play, html[data-theme='dark'] .pg__play { color: #233F63; }
+html[data-theme='dark'] .vmodal__stage:has(.vph) { background: #172B49; }
+
+/* ---- cake ---- */
+html[data-theme='dark'] .section--cake { background: linear-gradient(180deg, #172B49, #101D33); }
+html[data-theme='dark'] .cake__halo { background: radial-gradient(circle, rgba(170, 165, 232, .38), rgba(41, 75, 112, .45) 48%, transparent 70%); }
+html[data-theme='dark'] .cake__deco { filter: drop-shadow(0 0 12px rgba(169, 221, 245, .35)); }
+html[data-theme='dark'] .cake__fallback .fb-cake { filter: drop-shadow(0 0 24px rgba(169, 221, 245, .4)); }
+
+/* ---- surprise (memory book) + finale already live at night; tune the details ---- */
+html[data-theme='dark'] .section--surprise { background: linear-gradient(180deg, #101D33, #172B49); }
+html[data-theme='dark'] .section--finale { background: linear-gradient(180deg, #0C1729, #172B49 55%, #294B70); }
+html[data-theme='dark'] .book-scene {
+  --page-bg: linear-gradient(135deg, #1B3254 0%, #14263F 100%); --page-ink: #F5FBFF; --page-muted: #BFCFDF; --page-accent: #A9DDF5; --page-line: rgba(169, 221, 245, .25);
+  --frame-bg: #0F1E35; --frame-ring: #3A5F86; --frame-fill: #0F1E35;
+}
+html[data-theme='dark'] .face--front { box-shadow: inset 10px 0 18px -10px rgba(0, 0, 0, .6), inset -1px 0 0 rgba(169, 221, 245, .18); }
+html[data-theme='dark'] .face--back { box-shadow: inset -10px 0 18px -10px rgba(0, 0, 0, .6), inset 1px 0 0 rgba(169, 221, 245, .18); }
+html[data-theme='dark'] .book__edge { background: repeating-linear-gradient(90deg, #BFCFDF 0 1px, #5C7C9C 1px 2px); }
+html[data-theme='dark'] .pg__corner { background: #0F1E35; color: #A9DDF5; }
+html[data-theme='dark'] .pg__frame { box-shadow: 0 0 0 2px #3A5F86, 0 12px 24px rgba(0, 0, 0, .45), 0 0 26px rgba(169, 221, 245, .15); }
+html[data-theme='dark'] .pg__enlarge { background: rgba(245, 251, 255, .92); color: #233F63; }
+html[data-theme='dark'] .pg__flake { color: #A9DDF5; }
+html[data-theme='dark'] .pg--cover { background: radial-gradient(120% 70% at 50% 0%, rgba(105, 191, 232, .3), transparent 60%), var(--flake) 0 0 / 54px 54px, linear-gradient(160deg, #1D3557, #0B1626 78%); background-blend-mode: normal, soft-light, normal; }
+
+/* ---- dialogs & viewers ---- */
+html[data-theme='dark'] .lb-btn { background: #172B49; color: #F5FBFF; border: 1px solid rgba(169, 221, 245, .4); }
+html[data-theme='dark'] .lb-btn:hover { background: #A9DDF5; color: #101D33; }
+html[data-theme='dark'] .lightbox, html[data-theme='dark'] .vmodal__backdrop { background: rgba(8, 16, 30, .95); }
+
+@media (max-width: 899px) {
+  html[data-theme='dark'] .nav__links { background: #172B49; box-shadow: -20px 0 50px rgba(0, 0, 0, .55); border-left: 1px solid rgba(169, 221, 245, .25); }
+}

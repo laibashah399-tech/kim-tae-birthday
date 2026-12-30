@@ -1,0 +1,32 @@
+/* =============================================================================
+   animations.css — lightweight, CSS-driven motion (floats 3–7s, drifts, twinkles)
+   ========================================================================== */
+@keyframes twinkle { 0%, 100% { opacity: .55; transform: scale(.85) rotate(0deg); } 50% { opacity: 1; transform: scale(1.1) rotate(12deg); } }
+@keyframes stars-twinkle { from { opacity: .55; } to { opacity: 1; } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes halo { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .9; } 50% { transform: translate(-50%, -50%) scale(1.06); opacity: 1; } }
+@keyframes bars { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+@keyframes balloon-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate3d(var(--sway, 0), -125vh, 0); opacity: 1; }
+}
+@keyframes flame { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(.9, 1.12); } }
+
+.cake__fallback .fb-flames ellipse { transform-box: fill-box; transform-origin: 50% 100%; animation: flame .9s ease-in-out infinite; }
+.cake__fallback .fb-flames ellipse:nth-child(2) { animation-delay: -.3s; } .cake__fallback .fb-flames ellipse:nth-child(3) { animation-delay: -.6s; }
+.hero__fallback .d, .finale__fallback .fb-bear { animation: bob 5s ease-in-out infinite; }
+.hero__fallback .fb-b2 { animation-delay: -1.5s; } .hero__fallback .fb-b3 { animation-delay: -3s; }
+.d.cake__deco { animation: bob 6s ease-in-out infinite; } .cake__deco--2, .cake__deco--4 { animation-delay: -3s; }
+.no-gsap .gcard, .no-gsap .vcard { opacity: 1; visibility: visible; }
+.no-gsap #tl-prog { stroke-dashoffset: 0 !important; }
+
+@keyframes count-pop { 0% { opacity: 0; transform: scale(.25) rotateY(-80deg) rotateX(28deg); } 45% { opacity: 1; transform: scale(1.04) rotateY(0) rotateX(0); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 0; transform: scale(2.2) rotateX(-40deg) rotateY(40deg); } }
+@keyframes flash-burst { 0% { opacity: 0; transform: scale(.4); } 18% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes snow-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-60px, 50%, 0); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+@keyframes cover-spin-glow { 0%, 100% { box-shadow: 0 6px 16px rgba(105, 191, 232, .4); } 50% { box-shadow: 0 0 0 5px rgba(105, 191, 232, .25), 0 8px 24px rgba(105, 191, 232, .7); } }
+@keyframes book-bob { 0%, 100% { transform: translateY(0) rotateZ(-.4deg); } 50% { transform: translateY(-12px) rotateZ(.4deg); } }
+@keyframes hint-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(223, 244, 255, .5), 0 0 26px rgba(105, 191, 232, .6); } 50% { box-shadow: 0 0 0 10px rgba(223, 244, 255, 0), 0 0 40px rgba(105, 191, 232, .9); } }
